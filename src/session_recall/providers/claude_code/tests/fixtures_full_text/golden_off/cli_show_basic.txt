@@ -1,0 +1,37 @@
+{
+  "id": "ft_basic",
+  "cwd": "/fixture/home/Projects/demo",
+  "repository": "Projects/demo",
+  "branch": "main",
+  "summary": "short second prompt",
+  "first_seen": "2026-11-20T10:00:00.000Z",
+  "last_seen": "2026-11-20T10:01:01.000Z",
+  "turns_count": 2,
+  "files_count": 1,
+  "version": "2.1.0",
+  "_trust_level": "claude_code_jsonl",
+  "turns": [
+    {
+      "session_id": "ft_basic",
+      "turn_index": 0,
+      "user_msg": "alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore",
+      "assistant_msg": "First part of the reply.",
+      "timestamp": "2026-11-20T10:00:01.000Z",
+      "assistant_summary": "First part of the reply."
+    },
+    {
+      "session_id": "ft_basic",
+      "turn_index": 1,
+      "user_msg": "short second prompt",
+      "assistant_msg": "ok",
+      "timestamp": "2026-11-20T10:01:01.000Z",
+      "assistant_summary": "ok"
+    }
+  ],
+  "files": [
+    {
+      "file_path": "/fixture/home/Projects/demo/app.py",
+      "tool_name": "Read"
+    }
+  ]
+}

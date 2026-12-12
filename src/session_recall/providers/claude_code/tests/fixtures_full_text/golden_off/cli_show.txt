@@ -1,0 +1,32 @@
+{
+  "id": "ft_question",
+  "cwd": "/fixture/home/Projects/demo",
+  "repository": "Projects/demo",
+  "branch": "main",
+  "summary": "Pick the plan options",
+  "first_seen": "2026-11-22T08:00:00.000Z",
+  "last_seen": "2026-11-22T08:01:01.000Z",
+  "turns_count": 2,
+  "files_count": 0,
+  "version": "2.1.0",
+  "_trust_level": "claude_code_jsonl",
+  "turns": [
+    {
+      "session_id": "ft_question",
+      "turn_index": 0,
+      "user_msg": "Pick the plan options",
+      "assistant_msg": "Let me ask two questions.",
+      "timestamp": "2026-11-22T08:00:01.000Z",
+      "assistant_summary": "Let me ask two questions."
+    },
+    {
+      "session_id": "ft_question",
+      "turn_index": 1,
+      "user_msg": "Not yet, first run the tests",
+      "assistant_msg": "Running tests.",
+      "timestamp": "2026-11-22T08:01:01.000Z",
+      "assistant_summary": "Running tests."
+    }
+  ],
+  "files": []
+}

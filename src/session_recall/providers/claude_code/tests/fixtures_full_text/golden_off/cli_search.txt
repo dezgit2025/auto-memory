@@ -1,0 +1,17 @@
+{
+  "query": "alphaword",
+  "count": 1,
+  "results": [
+    {
+      "session_id": "ft_basic",
+      "user_msg": "alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore",
+      "summary": "short second prompt",
+      "repository": "Projects/demo",
+      "branch": "main",
+      "last_seen": "2026-11-20T10:01:01.000Z",
+      "snippet": "\u27e6alphaword\u27e7 lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua \u27e6alphaword\u27e7 lorem ipsum dolor\u2026",
+      "_trust_level": "claude_code_jsonl",
+      "provider": "claude_code"
+    }
+  ]
+}

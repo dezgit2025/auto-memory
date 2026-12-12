@@ -1,0 +1,32 @@
+{
+ "branch": "main",
+ "cwd": "/fixture/home/Projects/demo",
+ "files": [
+  {
+   "file_path": "/fixture/home/Projects/demo/app.py",
+   "tool_name": "Read"
+  }
+ ],
+ "files_count": 1,
+ "first_seen": "2026-11-20T10:00:00.000Z",
+ "id": "ft_basic",
+ "last_seen": "2026-11-20T10:01:01.000Z",
+ "repository": "Projects/demo",
+ "summary": "short second prompt",
+ "turns": [
+  {
+   "assistant": "First part of the reply.",
+   "assistant_summary": "First part of the reply.",
+   "timestamp": "2026-11-20T10:00:01.000Z",
+   "user": "alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore"
+  },
+  {
+   "assistant": "ok",
+   "assistant_summary": "ok",
+   "timestamp": "2026-11-20T10:01:01.000Z",
+   "user": "short second prompt"
+  }
+ ],
+ "turns_count": 2,
+ "version": "2.1.0"
+}
