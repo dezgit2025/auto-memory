@@ -1,0 +1,13 @@
+{
+  "count": 1,
+  "files": [
+    {
+      "file_path": "/fixture/home/Projects/demo/app.py",
+      "tool_name": "Read",
+      "last_seen": "2026-11-20T10:01:01.000Z",
+      "session_id": "ft_basic",
+      "repository": "Projects/demo",
+      "_trust_level": "claude_code_jsonl"
+    }
+  ]
+}

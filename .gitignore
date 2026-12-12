@@ -83,6 +83,7 @@ plans/*
 !plans/fix-cli-codex.md
 !plans/progress-fix-cli-codex.md
 !plans/fix-cli-codex-architecture.md
+!plans/cc-full-text.md
 
 # === Logs & Temp ===
 *.log

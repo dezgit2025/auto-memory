@@ -1,0 +1,4 @@
+{"type": "user", "timestamp": "2026-11-23T07:00:00.000Z", "cwd": "/fixture/home/Projects/demo", "gitBranch": "main", "version": "2.1.0", "message": {"role": "user", "content": "first prompt, interrupted"}}
+{"type": "user", "timestamp": "2026-11-23T07:00:05.000Z", "cwd": "/fixture/home/Projects/demo", "gitBranch": "main", "version": "2.1.0", "message": {"role": "user", "content": "second prompt"}}
+{"type": "assistant", "timestamp": "2026-11-23T07:00:06.000Z", "cwd": "/fixture/home/Projects/demo", "gitBranch": "main", "version": "2.1.0", "message": {"role": "assistant", "content": [{"type": "text", "text": "answer to second"}]}}
+{"type": "user", "timestamp": "2026-11-23T07:01:00.000Z", "cwd": "/fixture/home/Projects/demo", "gitBranch": "main", "version": "2.1.0", "message": {"role": "user", "content": "final prompt with no reply"}}

@@ -1,0 +1,125 @@
+{
+ "cc_sessions": [
+  [
+   "ft_basic",
+   "/fixture/home/Projects/demo",
+   "Projects/demo",
+   "main",
+   "short second prompt",
+   "2026-11-20T10:00:00.000Z",
+   "2026-11-20T10:01:01.000Z",
+   2,
+   1,
+   "2.1.0"
+  ],
+  [
+   "ft_dangling",
+   "/fixture/home/Projects/demo",
+   "Projects/demo",
+   "main",
+   "second prompt",
+   "2026-11-23T07:00:00.000Z",
+   "2026-11-23T07:01:00.000Z",
+   1,
+   0,
+   "2.1.0"
+  ],
+  [
+   "ft_multiblock",
+   "/fixture/home/Projects/demo",
+   "Projects/demo",
+   "main",
+   "blockone lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore mag",
+   "2026-11-21T09:00:00.000Z",
+   "2026-11-21T09:02:01.000Z",
+   3,
+   0,
+   "2.1.0"
+  ],
+  [
+   "ft_question",
+   "/fixture/home/Projects/demo",
+   "Projects/demo",
+   "main",
+   "Pick the plan options",
+   "2026-11-22T08:00:00.000Z",
+   "2026-11-22T08:01:01.000Z",
+   2,
+   0,
+   "2.1.0"
+  ]
+ ],
+ "cc_turns": [
+  [
+   "ft_basic",
+   0,
+   "alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua alphaword lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore",
+   "First part of the reply.",
+   "2026-11-20T10:00:01.000Z",
+   "First part of the reply."
+  ],
+  [
+   "ft_basic",
+   1,
+   "short second prompt",
+   "ok",
+   "2026-11-20T10:01:01.000Z",
+   "ok"
+  ],
+  [
+   "ft_dangling",
+   0,
+   "second prompt",
+   "answer to second",
+   "2026-11-23T07:00:06.000Z",
+   "answer to second"
+  ],
+  [
+   "ft_multiblock",
+   0,
+   "blockone lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua blockone lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua blockone lorem ipsum dolor sit amet cons blocktwo lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore mag",
+   "reply one",
+   "2026-11-21T09:00:01.000Z",
+   "reply one"
+  ],
+  [
+   "ft_multiblock",
+   1,
+   "blockthree lorem ipsum dolor sit amet consectetur  blockfour lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua blockfour lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua blockfour lorem ipsum dolor sit amet c blockfive lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua blockfive lorem i",
+   "reply two",
+   "2026-11-21T09:01:01.000Z",
+   "reply two"
+  ],
+  [
+   "ft_multiblock",
+   2,
+   "plain short second short",
+   "reply three",
+   "2026-11-21T09:02:01.000Z",
+   "reply three"
+  ],
+  [
+   "ft_question",
+   0,
+   "Pick the plan options",
+   "Let me ask two questions.",
+   "2026-11-22T08:00:01.000Z",
+   "Let me ask two questions."
+  ],
+  [
+   "ft_question",
+   1,
+   "Not yet, first run the tests",
+   "Running tests.",
+   "2026-11-22T08:01:01.000Z",
+   "Running tests."
+  ]
+ ],
+ "cc_files": [
+  [
+   "ft_basic",
+   "/fixture/home/Projects/demo/app.py",
+   "Read"
+  ]
+ ]
+}

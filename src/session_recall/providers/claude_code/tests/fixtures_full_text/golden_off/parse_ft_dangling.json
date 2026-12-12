@@ -1,0 +1,21 @@
+{
+ "branch": "main",
+ "cwd": "/fixture/home/Projects/demo",
+ "files": [],
+ "files_count": 0,
+ "first_seen": "2026-11-23T07:00:00.000Z",
+ "id": "ft_dangling",
+ "last_seen": "2026-11-23T07:01:00.000Z",
+ "repository": "Projects/demo",
+ "summary": "second prompt",
+ "turns": [
+  {
+   "assistant": "answer to second",
+   "assistant_summary": "answer to second",
+   "timestamp": "2026-11-23T07:00:06.000Z",
+   "user": "second prompt"
+  }
+ ],
+ "turns_count": 1,
+ "version": "2.1.0"
+}

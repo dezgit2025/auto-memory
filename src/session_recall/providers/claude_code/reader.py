@@ -5,6 +5,8 @@ import pathlib
 
 from ..common import iter_jsonl_bounded
 from ..file._path_safety import is_under_root
+from .full_text import FullTextTurns
+from .mode import full_text_enabled
 
 _CLAUDE_PROJECTS_ROOT = pathlib.Path.home() / ".claude" / "projects"
 
@@ -88,8 +90,10 @@ def parse_session(
     last_prompt: str | None = None
     pending_user: str | None = None
 
+    builder = FullTextTurns() if full_text_enabled() else None
     try:
-        records = iter_jsonl_bounded(path)
+        records = (iter_jsonl_bounded(path, max_lines=None) if builder
+                   else iter_jsonl_bounded(path))
     except OSError:
         return None
 
@@ -111,13 +115,19 @@ def parse_session(
             last_prompt = rec.get("lastPrompt", "")
         elif rtype == "user":
             content = rec.get("message", {}).get("content", "")
+            if builder:
+                builder.user(content, ts)
+                continue
             if _is_tool_result_message(content):
                 continue
             pending_user = _extract_text(content)
         elif rtype == "assistant":
             content = rec.get("message", {}).get("content", [])
-            assistant_text = _extract_text(content)
             _collect_tool_files(content, files)
+            if builder:
+                builder.assistant(content, ts)
+                continue
+            assistant_text = _extract_text(content)
             if pending_user is not None:
                 turns.append({
                     "user": pending_user,
@@ -127,6 +137,8 @@ def parse_session(
                 })
                 pending_user = None
 
+    if builder:
+        turns = builder.finish()
     if not cwd and not first_ts:
         return None
 

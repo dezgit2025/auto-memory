@@ -1,0 +1,61 @@
+{
+  "count": 4,
+  "sessions": [
+    {
+      "id": "ft_dangling",
+      "cwd": "/fixture/home/Projects/demo",
+      "repository": "Projects/demo",
+      "branch": "main",
+      "summary": "second prompt",
+      "first_seen": "2026-11-23T07:00:00.000Z",
+      "last_seen": "2026-11-23T07:01:00.000Z",
+      "turns_count": 1,
+      "files_count": 0,
+      "version": "2.1.0",
+      "_trust_level": "claude_code_jsonl",
+      "provider": "claude_code"
+    },
+    {
+      "id": "ft_question",
+      "cwd": "/fixture/home/Projects/demo",
+      "repository": "Projects/demo",
+      "branch": "main",
+      "summary": "Pick the plan options",
+      "first_seen": "2026-11-22T08:00:00.000Z",
+      "last_seen": "2026-11-22T08:01:01.000Z",
+      "turns_count": 2,
+      "files_count": 0,
+      "version": "2.1.0",
+      "_trust_level": "claude_code_jsonl",
+      "provider": "claude_code"
+    },
+    {
+      "id": "ft_multiblock",
+      "cwd": "/fixture/home/Projects/demo",
+      "repository": "Projects/demo",
+      "branch": "main",
+      "summary": "blockone lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore mag",
+      "first_seen": "2026-11-21T09:00:00.000Z",
+      "last_seen": "2026-11-21T09:02:01.000Z",
+      "turns_count": 3,
+      "files_count": 0,
+      "version": "2.1.0",
+      "_trust_level": "claude_code_jsonl",
+      "provider": "claude_code"
+    },
+    {
+      "id": "ft_basic",
+      "cwd": "/fixture/home/Projects/demo",
+      "repository": "Projects/demo",
+      "branch": "main",
+      "summary": "short second prompt",
+      "first_seen": "2026-11-20T10:00:00.000Z",
+      "last_seen": "2026-11-20T10:01:01.000Z",
+      "turns_count": 2,
+      "files_count": 1,
+      "version": "2.1.0",
+      "_trust_level": "claude_code_jsonl",
+      "provider": "claude_code"
+    }
+  ]
+}

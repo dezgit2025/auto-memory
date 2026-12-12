@@ -1,0 +1,33 @@
+{
+ "branch": "main",
+ "cwd": "/fixture/home/Projects/demo",
+ "files": [],
+ "files_count": 0,
+ "first_seen": "2026-11-21T09:00:00.000Z",
+ "id": "ft_multiblock",
+ "last_seen": "2026-11-21T09:02:01.000Z",
+ "repository": "Projects/demo",
+ "summary": "blockone lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore mag",
+ "turns": [
+  {
+   "assistant": "reply one",
+   "assistant_summary": "reply one",
+   "timestamp": "2026-11-21T09:00:01.000Z",
+   "user": "blockone lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua blockone lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua blockone lorem ipsum dolor sit amet cons blocktwo lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore mag"
+  },
+  {
+   "assistant": "reply two",
+   "assistant_summary": "reply two",
+   "timestamp": "2026-11-21T09:01:01.000Z",
+   "user": "blockthree lorem ipsum dolor sit amet consectetur  blockfour lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua blockfour lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua blockfour lorem ipsum dolor sit amet c blockfive lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua blockfive lorem i"
+  },
+  {
+   "assistant": "reply three",
+   "assistant_summary": "reply three",
+   "timestamp": "2026-11-21T09:02:01.000Z",
+   "user": "plain short second short"
+  }
+ ],
+ "turns_count": 3,
+ "version": "2.1.0"
+}
