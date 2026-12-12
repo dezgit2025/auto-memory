@@ -171,17 +171,78 @@ implementation (not committed) passed all 656, so the tests can all be met toget
 
 ## Rule-13 regression report
 
-_To be filled in by the builder (CLAUDE.md rule 13). Every run points `SESSION_RECALL_CC_INDEX_PATH` at a **copy of
-the pre-refresh index snapshot**, never the live index._
+Run 2026-12-12 on branch `a765ac2` against main `17b0ed0` (both exported with `git archive`). Every run points
+`SESSION_RECALL_CC_INDEX_PATH` at one **copy** of the pre-refresh snapshot (`sr-index-20261212.db.gz`, 153 sessions,
+4,259 turns, mode 600); never the live index. `HOME` points at an empty folder and `SESSION_RECALL_CC_PRUNE_DAYS=99999`,
+so the 60-second stale-index rebuild reads no real logs and prunes nothing. Machine load at start: 3.9 / 3.8 / 4.3
+(`uptime`, 10 cores). Setting off on both sides unless a column says "mode on".
+
+Command (A = main, B = branch; the console script maps to `cli:main`, which has no `__main__`, so each side is run as
+`PYTHONPATH=<side>/src python -c "from session_recall.providers.claude_code.cli import main; main()" <args>`):
+`search <q> --days 3650` (also `--limit 50`), `list --days 3650 --limit 50`, `files --days 3650 --limit 50`,
+`show <id>` (a 162-turn and a 23-turn session).
 
 ### Correctness (`main` vs branch, setting off, `--days 3650`)
 
 | Command | main results | branch results | Lost |
 |---|---|---|---|
+| search `memory` | 10 | 10 (mode on: 10) | none, stdout byte-identical |
+| search `session recall` | 10 | 10 (10) | none, identical |
+| search `session-recall` | 10 | 10 (10) | none, identical |
+| search `CLAUDE.md` | 10 | 10 (10) | none, identical |
+| search `src/main.py` | 0 | 0 (0) | none, identical |
+| search `qzxjvwkpfoo` (zero hit) | 0 | 0 (0) | none, identical |
+| search `plan --limit 50` | 50 | 50 (50) | none, identical |
+| list | 50 | 50 (50) | none, identical |
+| files | 50 | 50 (50) | none, identical |
+| show 162-turn session | 162 turns | 162 (162) | none, identical |
+| show 23-turn session | 23 turns | 23 (23) | none, identical |
+
+Mode on (read commands over the same old-style index) is also byte-identical to main for all 11 commands.
 
 ### Latency (interleaved A/B, medians)
 
+End to end, 15 interleaved rounds per command (order alternated each round, 1 warm-up each), whole CLI process:
+
 | Command / query | main median | branch median | Δ | Budget |
 |---|---|---|---|---|
+| search memory | 47.4 ms | 46.7 ms | -0.8 ms (-1.7%) | pass |
+| search session recall | 49.1 | 49.8 | +0.7 ms (+1.3%) | pass |
+| search session-recall | 44.5 | 45.5 | +1.0 ms (+2.3%) | pass |
+| search CLAUDE.md | 46.8 | 46.4 | -0.4 ms (-0.8%) | pass |
+| search src/main.py | 45.3 | 47.0 | +1.7 ms (+3.8%) | pass |
+| search zero-hit | 44.8 | 44.8 | +0.0 ms (+0.1%) | pass |
+| search plan --limit 50 | 47.1 | 47.2 | +0.1 ms (+0.2%) | pass |
+| list | 46.0 | 46.5 | +0.5 ms (+1.1%) | pass |
+| files | 45.0 | 45.1 | +0.2 ms (+0.3%) | pass |
+| show 162-turn | 44.1 | 45.0 | +1.0 ms (+2.2%) | pass |
+| show 23-turn | 45.0 | 45.9 | +0.9 ms (+2.1%) | pass |
+
+Budget: end-to-end median above +10% **and** +10 ms blocks; the largest delta is +3.8% / +1.7 ms. Ceiling 250 ms per
+read command: all about 45-50 ms. Mode on (12 rounds, branch with `SESSION_RECALL_CC_FULL_TEXT=1`): every delta between
+-1.3% and +1.9% (largest +0.8 ms).
+
+In process (`ClaudeCodeProvider` call, 40 samples per query = 4 child processes x 10 calls, children alternated A, B, B-on):
+
+| Query | main median | branch median | Δ | branch, mode on |
+|---|---|---|---|---|
+| search memory | 0.67 ms | 0.67 | -0.00 (-0.6%) | 0.68 (+1.5%) |
+| search session recall | 1.16 | 1.14 | -0.02 (-1.7%) | 1.12 (-3.6%) |
+| search session-recall | 0.97 | 1.03 | +0.06 (+5.7%) | 1.02 (+5.2%) |
+| search CLAUDE.md | 1.79 | 1.82 | +0.03 (+1.5%) | 1.82 (+1.6%) |
+| search zero-hit | 0.48 | 0.49 | +0.01 (+2.1%) | 0.45 (-6.5%) |
+| search plan --limit 50 | 2.86 | 2.85 | -0.01 (-0.4%) | 2.86 (+0.0%) |
+| list | 0.59 | 0.56 | -0.04 (-6.1%) | 0.62 (+5.4%) |
+| files | 1.05 | 1.08 | +0.03 (+2.8%) | 1.06 (+1.5%) |
+| show 162-turn | 0.60 | 0.66 | +0.05 (+8.5%) | 0.67 (+11.2%) |
+
+Budget: in process above +25% **and** +2 ms is investigated; the largest delta is +0.06 ms. All differences are
+sub-millisecond noise, so no A/A control run was needed (no result within 20% of a budget).
 
 ### Verdict
+
+PASS. Setting off: no result lost on any command (stdout byte-identical to main), no latency regression (largest
+end-to-end delta +1.7 ms / +3.8%, in process +0.06 ms). The read path changed only by cutting `search` and `show`
+output at 500 characters, which is a no-op when every stored value is already at most 500. Full-text mode adds no
+read-path cost on the same index. The write paths (`index`, `index --refresh`) add a `chmod` of the index files and,
+in full-text mode, parse whole logs; they are not on the read-command budget. `pytest src/ -q`: 656 passed, 0 warnings.
