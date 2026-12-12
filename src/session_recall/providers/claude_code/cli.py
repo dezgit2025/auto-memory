@@ -71,7 +71,7 @@ def _cmd_show(args: argparse.Namespace) -> int:
     from .provider import ClaudeCodeProvider
 
     result = ClaudeCodeProvider().get_session(
-        session_id=args.session_id, turns=args.turns, full=False,
+        session_id=args.session_id, turns=args.turns, full=args.full,
     )
     if result is None:
         print(f"session not found: {args.session_id}", file=sys.stderr)
@@ -132,6 +132,11 @@ def _cmd_health(args: argparse.Namespace) -> int:
 
 
 def _cmd_index(args: argparse.Namespace) -> int:
+    if args.refresh:
+        from .refresh import refresh_index
+
+        _dump(refresh_index())
+        return 0
     from .index import build_index
 
     stats = build_index(rebuild=args.rebuild)
@@ -179,6 +184,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p_show = sub.add_parser("show", help="Show session detail")
     p_show.add_argument("session_id")
     p_show.add_argument("--turns", type=int, default=None)
+    p_show.add_argument("--full", action="store_true",
+                        help="print whole messages (default: cut at 500 characters)")
     p_show.add_argument("--json", action="store_true", default=True)
 
     # health
@@ -187,7 +194,10 @@ def _build_parser() -> argparse.ArgumentParser:
 
     # index
     p_index = sub.add_parser("index", help="Manual index management")
-    p_index.add_argument("--rebuild", action="store_true")
+    modes = p_index.add_mutually_exclusive_group()
+    modes.add_argument("--rebuild", action="store_true")
+    modes.add_argument("--refresh", action="store_true",
+                       help="re-read every log, replace sessions only if nothing is lost; never deletes")
     p_index.add_argument("--json", action="store_true", default=True)
 
     return parser

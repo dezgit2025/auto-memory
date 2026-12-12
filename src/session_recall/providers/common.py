@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as _dt
+import itertools
 import json
 from pathlib import Path
 
@@ -37,14 +38,16 @@ _MAX_LINE_CHARS = 1_000_000   # 1 MB per line — skip anything larger
 _MAX_PARSE_LINES = 5_000      # cap total lines per file
 
 
-def iter_jsonl_bounded(file_path: Path):
+def iter_jsonl_bounded(file_path: Path, max_lines: int | None = _MAX_PARSE_LINES):
     """Yield parsed dicts from a JSONL file with bounded reads.
+
+    ``max_lines`` caps the lines read (None = no cap; the 1 MB per-line cap stays).
 
     Uses f.readline(max+1) to prevent allocating multi-GB lines.
     Skips oversize lines, malformed JSON, and deeply-nested payloads.
     """
     with file_path.open("r", encoding="utf-8", errors="replace") as f:
-        for _ in range(_MAX_PARSE_LINES):
+        for _ in (range(max_lines) if max_lines is not None else itertools.repeat(0)):
             raw = f.readline(_MAX_LINE_CHARS + 1)
             if not raw:
                 return

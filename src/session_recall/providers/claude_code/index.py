@@ -10,6 +10,8 @@ from typing import Optional
 
 from ...commands.search import sanitize_fts5_query
 from ..file._path_safety import is_under_root
+from .private import precreate_private, secure_index_files
+from .upsert import _upsert_session
 
 _TRUST_LEVEL = "claude_code_jsonl"
 
@@ -93,7 +95,9 @@ def build_index(*, rebuild: bool = False, verbose: bool = False) -> dict:
     from .detect import CC_PROJECTS_DIR, list_session_files
     from .reader import parse_session
 
+    precreate_private(_index_path())
     conn = _open()
+    secure_index_files(_index_path())
     indexed = skipped = errors = 0
     jsonl_cutoff = time.time() - _jsonl_days() * 86400
     try:
@@ -144,33 +148,6 @@ def build_index(*, rebuild: bool = False, verbose: bool = False) -> dict:
         "indexed": indexed, "skipped": skipped,
         "errors": errors, "total": indexed + skipped + errors,
     }
-
-
-def _upsert_session(conn: sqlite3.Connection, session: dict) -> None:
-    sid = session["id"]
-    conn.execute(
-        "INSERT OR REPLACE INTO cc_sessions VALUES(?,?,?,?,?,?,?,?,?,?)",
-        (sid, session["cwd"], session["repository"], session["branch"],
-         session["summary"], session["first_seen"], session["last_seen"],
-         session["turns_count"], session["files_count"], session["version"]))
-    conn.execute("DELETE FROM cc_turns WHERE session_id=?", (sid,))
-    conn.execute("DELETE FROM cc_files WHERE session_id=?", (sid,))
-    conn.execute("DELETE FROM cc_search WHERE session_id=?", (sid,))
-    for i, turn in enumerate(session.get("turns", [])):
-        conn.execute(
-            "INSERT OR REPLACE INTO cc_turns VALUES(?,?,?,?,?,?)",
-            (sid, i, turn["user"], turn["assistant"], turn["timestamp"],
-             turn["assistant_summary"]),
-        )
-        conn.execute(
-            "INSERT INTO cc_search(session_id, user_msg, assistant_msg,"
-            " summary, assistant_summary) VALUES(?,?,?,?,?)",
-            (sid, turn["user"], turn["assistant"], session["summary"],
-             turn["assistant_summary"]),
-        )
-    for f in session.get("files", []):
-        conn.execute("INSERT OR IGNORE INTO cc_files VALUES(?,?,?)",
-                     (sid, f["file_path"], f["tool_name"]))
 
 
 def _prune_old_sessions(conn: sqlite3.Connection) -> None:
